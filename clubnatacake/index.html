@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fff9ee">
+<title>RAW-десерты на заказ в Череповце | Наталья Семерикова</title>
+<link rel="icon" href="berry.svg">
+<link rel="preload" href="fonts/playfairdisplay-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="products.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="flower" viewBox="-35 -35 70 70"><g fill="#fffdf3" stroke="#dc7b6b" stroke-width="1.2"><path d="M-10-11C-22-35 22-35 10-11 30-28 43 9 15 6 43 21 2 43 0 15-3 43-42 21-15 6-43 9-30-28-10-11Z"/><circle r="9" fill="#ffbe40"/></g></symbol>
+<symbol id="leaf" viewBox="0 0 60 40"><path fill="#417248" d="M2 32Q13-6 59 3Q51 40 2 32Z"/><path d="M3 32Q24 16 46 10M16 23l7-13M27 18l16 5" fill="none" stroke="#a9c375" stroke-width="1.8"/></symbol>
+</svg>
+<div class="demo">Демонстрационный макет сайта</div>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="berry.svg" alt="" width="44" height="49"><span>Наталья<br>Семерикова</span></a>
+<nav id="menu"><a href="#catalog">Десерты</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#order">Как заказать</a></nav>
+<a class="phone" href="tel:+79535088428">+7 (953) 508-84-28</a>
+<button class="basket" aria-label="Мой заказ" data-cart><svg class="icon"><use href="#bag"/></svg><span>Мой заказ</span><b id="count">0</b></button>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><span></span></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap feature">
+<div class="intro">
+<div class="geo"><svg class="icon"><use href="#pin"/></svg>RAW-десерты в Череповце</div>
+<h1>Клубника<br>в сливках</h1>
+<p>Вместо сливок — кешью и&nbsp;кокосовое молоко. Готовлю без белого сахара и&nbsp;выпечки.</p>
+</div>
+<div class="scene">
+<div class="photo">
+<img id="featured" fetchpriority="high" src="img/strawberry.webp" alt="Наталья разрезает чизкейк с клубникой и черешней" width="1280" height="853">
+</div>
+<div class="seal">
+<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+<text fill="currentColor"><textPath href="#ring" textLength="275">РАСТИТЕЛЬНЫЙ СОСТАВ ✦ RAW ✦ </textPath></text>
+<path d="M60 67Q30 63 36 39Q63 43 60 67M60 61Q60 37 86 31Q85 59 60 61" fill="currentColor"/><path d="M60 69Q58 60 69 49" stroke="currentColor" fill="none" stroke-width="3"/></svg>
+<b>100%</b></div>
+<div class="sprig" aria-hidden="true"><svg><use href="#leaf"/></svg><svg><use href="#leaf"/></svg><img src="berry.svg" alt=""><svg><use href="#flower"/></svg><svg><use href="#flower"/></svg></div>
+</div>
+<div class="choose">
+<div class="choices" role="group" aria-label="Формат Клубники в сливках">
+<button data-size="100">Пирожное <b>100 г</b></button><button data-size="700" aria-pressed="true">Чизкейк <b>700 г</b></button><button data-size="1000">Чизкейк <b>1 кг</b></button>
+</div>
+<div class="actions"><button id="buy" class="primary" aria-live="polite">В заказ за 2 900 ₽</button><a href="#catalog">Все десерты ↓</a></div>
+<small id="extra">Ягодное оформление оплачивается отдельно</small>
+</div>
+</div>
+</section>
+<section class="wrap block" id="catalog">
+<div class="sectionTop"><h2>Десерты <svg><use href="#flower"/></svg></h2><p>Готовлю на заказ за 5–7 дней.<br>Выберите десерт, чтобы посмотреть состав.</p></div>
+<div id="filters" role="group" aria-label="Категории"></div>
+<div id="grid"></div>
+<button class="outline" id="more">Показать ещё</button>
+</section>
+<section id="about">
+<div class="wrap bio">
+<div class="portrait"><img src="img/natalya.webp" alt="Наталья Семерикова со своим клубничным чизкейком" width="950" height="1425"><svg><use href="#flower"/></svg></div>
+<div><h2>Я Наталья <br>Семерикова</h2>
+<p>Я мама двух мальчишек и&nbsp;RAW-кондитер из&nbsp;Череповца. Больше всего люблю тихие часы днём, когда можно остаться на&nbsp;кухне и&nbsp;попробовать новый рецепт.</p>
+<p>Вместо духовки мне нужен блендер. Из&nbsp;кешью и&nbsp;кокосового молока получается нежный крем, из&nbsp;фиников и&nbsp;миндаля&nbsp;— плотный корж. Для сладости добавляю фрукты или сироп топинамбура.</p>
+<p>На свой день рождения я приготовила розовое сердце с&nbsp;клубникой.</p>
+</div>
+<img class="heart" src="img/heart.webp" alt="Именинный десерт Натальи в форме сердца со свежими ягодами">
+</div>
+</section>
+<section id="reviews" class="wrap block">
+<div class="sectionTop"><h2>Отзывы</h2><a href="https://vk.ru/reviews-224599456" target="_blank" rel="noopener">★ 5,0 · 2 отзыва во ВКонтакте ↗</a></div>
+<div class="quotes"><figure><blockquote>«Ещё мне очень нравится, как ты украшаешь торты — всегда сочно, ярко и&nbsp;очень красиво»</blockquote><figcaption>Евгения <time>25 ноября 2025</time></figcaption></figure>
+<figure><blockquote>«Десерты Натальи — это настоящие шедевры кулинарного искусства! Сделаны с&nbsp;душой, с&nbsp;любовью, с&nbsp;высоким эстетическим чутьём…»</blockquote><figcaption>Афанасий <time>27 октября 2025</time></figcaption></figure></div>
+</section>
+<section id="order">
+<div class="wrap block faq"><div><h2>Как заказать</h2>
+<p>Напишите мне во ВКонтакте или позвоните. Укажите дату, десерт и&nbsp;вес. Я&nbsp;проверю, свободна ли дата, и&nbsp;согласую детали.</p>
+<a class="primary" href="https://vk.ru/im/convo/-224599456" target="_blank" rel="noopener">Написать во ВКонтакте ↗</a></div>
+<div><details open><summary>Когда сделать заказ?</summary><p>За 5–7 дней до нужной даты. Если праздник уже скоро, напишите мне, я проверю, что успею приготовить.</p></details>
+<details><summary>Как получить десерт?</summary><p>В Череповце есть самовывоз и доставка. Место, время и стоимость доставки согласуем при заказе.</p></details>
+<details><summary>Можно выбрать оформление?</summary><p>Да, пришлите пожелания или пример из группы. Ягодное оформление чизкейков рассчитываю отдельно.</p></details>
+<details><summary>Что входит в состав?</summary><p>Готовлю из растительных продуктов без выпечки. В рецептах есть орехи, в том числе кешью и миндаль, а также арахис. Состав указан в карточках. Об аллергиях предупредите до заказа.</p></details></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top">Наверх ↑</a><a href="https://vk.ru/clubnatacake" target="_blank" rel="noopener">Группа ВКонтакте ↗</a><a href="tel:+79535088428">+7 (953) 508-84-28</a></div></footer>
+<dialog id="item" aria-labelledby="productTitle">
+<button class="close" aria-label="Закрыть карточку">×</button><div id="product"></div></dialog>
+<dialog id="cart" aria-labelledby="cartTitle">
+<button class="close" aria-label="Закрыть заказ">×</button>
+<h2 id="cartTitle">Мой заказ</h2>
+<div id="summary"></div>
+<button class="back">Выбрать ещё</button>
+<form id="request" novalidate>
+<p class="notice">Это демо. Тестовую заявку получит только разработчик Леонтий. Для настоящего заказа <a href="https://vk.ru/im/convo/-224599456" target="_blank" rel="noopener">напишите Наталье в ВК</a>.</p>
+<div class="fields">
+<label>Имя<input name="name" autocomplete="given-name" required maxlength="45" placeholder="Ваше имя"></label>
+<label>Телефон<input type="tel" name="phone" autocomplete="tel" required maxlength="24" placeholder="+7 (___) ___-__-__"></label>
+<label>Желаемая дата<input name="date" type="date" required></label>
+<label>Получение<select name="method"><option>Самовывоз</option><option>Доставка</option><option>Уточню позже</option></select></label>
+</div>
+<label>Пожелания<textarea name="comment" rows="2" placeholder="Оформление, время или вопрос" maxlength="400"></textarea></label>
+<input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+<div id="alert" class="error" role="alert"></div>
+<div id="fallback" hidden><a href="tel:+79535088428">+7 (953) 508-84-28</a> · <a href="https://vk.ru/im/convo/-224599456" target="_blank" rel="noopener">Написать в ВК</a></div>
+<button class="primary" type="submit">Отправить тестовую заявку</button>
+</form>
+<p id="success" role="status" hidden>Спасибо, заявка принята!</p>
+</dialog>
+</body></html>
