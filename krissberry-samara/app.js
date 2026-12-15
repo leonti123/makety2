@@ -13,46 +13,137 @@ const gifts = [
   ['ring','Ягодные пончики','Наборы из клубники','Два пончика из свежих ягод в одной коробке с клубникой и голубикой в шоколаде.']
 ]
 const categories = ['Наборы из клубники','Букеты из клубники','Клубника с цветами','Мужские букеты','Мужские композиции','Фруктовые корзины','Цветы']
+const defaults = {
+  v:1, rev:0,
+  texts:{title:document.title, all:'Все', ...Object.fromEntries($$('[data-t]').map(el=>[el.dataset.t,el.textContent]))},
+  contacts:{
+    phone:$('[data-contact=phone]').textContent, address:$('[data-contact=address]').textContent,
+    vk:$('footer .line').href, message:$('.fallback a:last-child').href, reviews:$('#reviews .line').href
+  },
+  photos:{logo:'img/logo.webp', business:'img/box.webp'},
+  categories:categories.map((name,i)=>({id:'c'+i,name})),
+  gifts:gifts.map(([id,name,category,description])=>({
+    id,name,category:'c'+categories.indexOf(category),description,price:'',img:'img/'+id+'.webp'
+  })),
+  slides:['mix','fir','blue'].map(id=>({id,caption:'',img:''})),
+  reviews:$$('.quotes figure').map((el,i)=>{
+    const [name,date] = el.querySelector('figcaption').textContent.split(', ')
+    return {id:'r'+i,name,date,text:el.querySelector('blockquote').textContent}
+  })
+}
+const original = window.SITE_DATA || defaults
+let site = original
+let photoURL = path => path
+let editor = null
+let filter = ''
 const menu = $('#menu')
 function toggleMenu(show) {
   menu.setAttribute('aria-expanded', String(show))
   $('#nav').classList.toggle('open', show)
 }
 menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') === 'false')
-document.addEventListener('click', e => { if (!menu.contains(e.target)) toggleMenu(false) })
+document.addEventListener('click', e => { if (!menu.contains(e.target) && !(editor && e.target.closest('nav'))) toggleMenu(false) })
 document.addEventListener('keydown', e => {if (e.key === 'Escape' && $('#nav').classList.contains('open')) {toggleMenu(false);menu.focus()}})
 const arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>'
-const featured = [gifts[0],gifts[6],gifts[4]]
 let slide = 0
+function featuredGift() {
+  return site.gifts.find(g=>g.id === site.slides[slide]?.id)
+}
 function rotate(step) {
-  slide = (slide + step + 3) % 3
-  const [id,title] = featured[slide]
-  $('#cover').src = 'img/' + id + '.webp'
-  $('#cover').alt = title
-  $('#choose').innerHTML = title + arrow
+  slide = (slide + step + site.slides.length) % site.slides.length || 0
+  const item = featuredGift(), selected = site.slides[slide]
+  $('.controls').hidden = !item
+  $('#cover').src = photoURL(selected?.img || item?.img || defaults.gifts[0].img)
+  $('#cover').alt = selected?.caption || item?.name || ''
+  $('#choose span').textContent = $('#cover').alt
 }
 $('.prev').onclick = () => rotate(-1)
 $('.next').onclick = () => rotate(1)
-$('#choose').onclick = () => openGift(featured[slide])
-for (const gift of gifts) {
-  const [id,title,category] = gift
-  const button = document.createElement('button')
-  button.className = 'card'
-  button.dataset.category = category
-  button.innerHTML = '<div><img src="img/'+id+'.webp" alt=""></div><span>'+title+arrow+'</span>'
-  button.onclick = () => openGift(gift)
-  $('.grid').append(button)
+$('#choose').onclick = () => editor ? editor.slider() : order(featuredGift())
+
+function price(item) {
+  return item.price ? 'от '+Number(item.price).toLocaleString('ru-RU')+' ₽' : ''
 }
-for (const type of ['Все',...categories.filter(c => gifts.some(g => g[2] === c))]) {
-  const button = document.createElement('button')
-  button.textContent = type
-  button.setAttribute('aria-pressed',String(type==='Все'))
-  button.onclick = () => {
-    $$('.filters button').forEach(el => el.setAttribute('aria-pressed',String(el === button)))
-    $$('.card').forEach(el => el.hidden = type !== 'Все' && type !== el.dataset.category)
+function order(item) {
+  openGift([photoURL(item.img),item.name,item.category,[price(item),item.description].filter(Boolean).join(' · ')])
+}
+function renderCatalog() {
+  const active = site.categories.filter(c=>site.gifts.some(g=>g.category===c.id))
+  if (!active.some(c=>c.id===filter)) filter = ''
+  $('.filters').replaceChildren()
+  $('.filters').hidden = !site.gifts.length
+  // Сохраняем исходную строку фильтров, новые длинные названия переносим.
+  $('.filters').classList.toggle('multiline', active.length>3 ||
+    site.texts.all!==defaults.texts.all || active.some(c=>!categories.includes(c.name)))
+  for (const {id,name} of [{id:'',name:site.texts.all},...active]) {
+    const button = document.createElement('button')
+    button.textContent = name
+    button.setAttribute('aria-pressed',String(filter === id))
+    button.onclick = () => {
+      filter = id
+      $$('.filters button').forEach(el => el.setAttribute('aria-pressed',String(el === button)))
+      $$('.card').forEach(el => el.hidden = !!filter && filter !== el.dataset.category)
+    }
+    $('.filters').append(button)
   }
-  $('.filters').append(button)
+  $('.grid').replaceChildren()
+  for (const item of site.gifts) {
+    const button = document.createElement('button')
+    button.className = 'card'
+    button.dataset.category = item.category
+    button.hidden = !!filter && filter !== item.category
+    button.innerHTML = '<div><img alt=""></div><span>'+arrow+'</span>'
+    button.querySelector('img').src = photoURL(item.img || defaults.photos.logo)
+    button.querySelector('span').prepend(item.name)
+    if (item.price) {
+      const amount = document.createElement('small')
+      amount.textContent = price(item)
+      button.append(amount)
+    }
+    button.onclick = e => {
+      if (!editor) return order(item)
+      if (e.target.matches('img')) editor.photo(item,'img')
+      else editor.gift(item)
+    }
+    $('.grid').append(button)
+  }
 }
+function renderReviews() {
+  $('.quotes').replaceChildren()
+  for (const review of site.reviews) {
+    const figure = document.createElement('figure')
+    const quote = document.createElement('blockquote')
+    const caption = document.createElement('figcaption')
+    quote.textContent = review.text
+    caption.textContent = [review.name,review.date].filter(Boolean).join(', ')
+    figure.append(quote,caption)
+    if (editor) figure.onclick = () => editor.review(review)
+    $('.quotes').append(figure)
+  }
+}
+function renderContacts() {
+  const c = site.contacts
+  for (const el of $$('[data-contact]')) {
+    if (el !== document.activeElement) el.textContent = c[el.dataset.contact]
+  }
+  const digits = c.phone.replace(/\D/g,'').replace(/^8(?=\d{10}$)/,'7')
+  $$('a[href^="tel:"]').forEach(el=>el.href='tel:+'+(digits.length===10?'7':'')+digits)
+  $('.bar .tel').setAttribute('aria-label','Позвонить '+c.phone)
+  for (const [selector,key] of [['footer .line','vk'],['#reviews .line','reviews'],['.fallback a:last-child','message']]) {
+    $(selector).href = /^https:\/\//i.test(c[key]) ? c[key] : defaults.contacts[key]
+  }
+}
+function renderSite() {
+  document.title = site.texts.title
+  for (const el of $$('[data-t]')) el.textContent = site.texts[el.dataset.t]
+  $('.brand img').src = $('link[rel=icon]').href = photoURL(site.photos.logo)
+  $('.offer img').src = photoURL(site.photos.business)
+  renderContacts()
+  rotate(0)
+  renderCatalog()
+  renderReviews()
+}
+renderSite()
 
 const dialog = $('dialog'), form = $('form'), field = form.elements
 const submit = $('button[type=submit]')
@@ -77,7 +168,7 @@ function openGift(item) {
   form.hidden = false
   clearError()
   $('#success').hidden = true
-  $('.product').src = 'img/'+item[0]+'.webp'
+  $('.product').src = item[0]
   $('.product').alt = item[1]
   $('#title').textContent = item[1]
   $('#desc').textContent = item[3]
