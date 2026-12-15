@@ -1,7 +1,7 @@
 'use strict'
 const $ = selector => document.querySelector(selector)
 const $$ = selector => [...document.querySelectorAll(selector)]
-const leadUrl = 'https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec'
+const leadUrl = 'https://script.google.com/macros/s/AKfycbw66fnLGDHO5_6uxrAvmpFVj8x2jAc2RIHsJYMX8h7XwoF_I31Mk6_fvmxAyry6JI4HdQ/exec'
 const gifts = [
   ['mix','Ягодное ассорти','Наборы из клубники','В одной коробке клубника с малиной, ореховой крошкой и золотистым декором. На фото белый и молочный шоколад.'],
   ['red','Букет с голубикой','Букеты из клубники','Клубника в шоколаде, красная ягодная крошка и свежая голубика в алой упаковке.'],
@@ -173,7 +173,7 @@ function openGift(item) {
   $('#title').textContent = item[1]
   $('#desc').textContent = item[3]
   $('#desc').hidden = false
-  submit.textContent = 'Отправить тестовую заявку'
+  submit.textContent = 'Отправить заявку'
   dialog.showModal()
   resetScroll()
 }
@@ -198,7 +198,7 @@ form.onsubmit = async e => {
   if (!/^\+?[0-9 ()-]+$/.test(phone) || !/^[78]?\d{10}$/.test(phone.replace(/\D/g,''))) return fail(field.phone,'Проверьте номер. Например, +7 999 000-00-00.')
   const details = [gift[1]]
   if (date) details.push('Дата: '+date.split('-').reverse().join('.'))
-  const data = {site:location.hostname, name:clean(field.name.value), phone, details:clean('Макет krissberry-samara, '+details.join(', ')), comment:clean(field.comment.value), website:''}
+  const data = {site:location.hostname, name:clean(field.name.value), phone, details:clean('Сайт Топ Букет, '+details.join(', ')), comment:clean(field.comment.value), website:''}
   sending = true
   const disabled = [submit,$('.close'),...$$('#contacts input,textarea')]
   disabled.forEach(el => el.disabled = true)
@@ -220,6 +220,6 @@ form.onsubmit = async e => {
     clearTimeout(timer)
     sending = false
     disabled.forEach(el => el.disabled = false)
-    submit.textContent = 'Отправить тестовую заявку'
+    submit.textContent = 'Отправить заявку'
   }
 }

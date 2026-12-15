@@ -1,5 +1,5 @@
 'use strict'
-const MASTER_URL = ''
+const MASTER_URL = 'https://script.google.com/macros/s/AKfycbxPcf16Qa6v11cBsC_lRATx8UmaRsO-Z7LIIMrqvxpz1SqBQL396NzP8208PqkHwN5u/exec'
 
 ;(() => {
   const key = 'krissberry-samara-master-v1' + (MASTER_URL ? '' : '-demo')
